@@ -1,0 +1,28 @@
+# Cut list for the Scene 1 demo (used by: python scripts/demo.py assemble)
+#
+# 1. Save the approved clips in output/ with their shot names (output/ayoub-1a.mp4, ...).
+# 2. See where the action happens in each clip:
+#        python scripts/demo.py sheet output/ayoub-1a.mp4
+#    The PNG shows one frame every 0.5 s with its timestamp.
+# 3. Set start/end (seconds inside each clip) so every cut shows its action, then:
+#        python scripts/demo.py assemble
+#    Result: output/demo_scene1.mp4 (1920x1080). Aim for about 10 seconds.
+
+fps: 24
+min_speed_right: 0.6        # Aya's take is never slowed below this; after that it holds its last frame
+out: output/demo_scene1.mp4
+
+left:                       # Ayoub, played top to bottom
+  - {clip: output/ayoub-1a.mp4, start: 1.0, end: 3.0}                          # snooze 1
+  - {clip: output/ayoub-1a.mp4, start: 2.0, end: 3.0}                          # snooze 2
+  - {clip: output/ayoub-1a.mp4, start: 2.0, end: 3.0}                          # snooze 3
+  - {clip: output/ayoub-1b.mp4, start: 0.5, end: 3.0, text: "8:40", text_at: 1.2}  # the eye; time appears on the snap
+  - {clip: output/ayoub-1c.mp4, start: 0.5, end: 3.0}                          # dizzy fall
+  - {clip: output/ayoub-1d.mp4, start: 0.0, end: 1.5}                          # up and run
+
+right:                      # Aya, one calm take
+  clip: output/aya-1.mp4
+  start: 0.0
+  text: "6:30"
+  text_at: 2.0              # seconds into the demo; match her glance at the clock
+  text_for: 1.5

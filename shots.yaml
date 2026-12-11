@@ -1,0 +1,682 @@
+# The Perfect Candidate: opening video
+#
+# SINGLE SOURCE OF TRUTH for the look, the characters and every shot.
+# After any edit, rebuild the prompts:   python scripts/build_prompts.py
+#
+# Rules for this file:
+#   - Never write the name of an existing anime, studio, film or character in a prompt field.
+#     The look is described in words on purpose: names make the model copy those characters.
+#   - Never put clock times or other numbers that must appear on screen in `image` or `motion`.
+#     Times go in `overlay` and are added in editing (AI garbles numbers).
+#   - «TODO: ...» marks a detail only the humans can give. Claude must ask before using that prompt.
+#   - {name} is replaced by a prop below, {character.outfit} by that outfit.
+
+meta:
+  title: "The Perfect Candidate: opening video"
+  length_target_s: "60-75"
+  canvas: "1920x1080 (16:9). Confirm the venue screen; if it is 4:3, tell the director before the demo."
+  left_half: ayoub
+  right_half: aya
+
+style:
+  base: >-
+    Japanese TV anime, action-comedy series look, hand-drawn 2D: crisp clean black line art,
+    bold cel shading with hard-edged two-tone shadows, flat saturated colours, simple painted
+    backgrounds, strong contrast, cinematic dynamic framing.
+  modes:
+    simple: >-
+      SIMPLE drawing mode (deadpan comedy): the character is drawn deliberately plain and
+      low-detail: simple rounded shapes, tiny dot-like eyes, small flat mouth, almost no shading,
+      blank unbothered expression, flat static framing. The joke is how plain it looks.
+    serious: >-
+      SERIOUS drawing mode (mock-epic): the same character drawn with intense, over-the-top detail
+      as if this were the climax of a battle: sharp angular features, highly detailed eyes with
+      strong highlights, heavy black shadows and cross-hatching, dramatic rim light, sweat drops,
+      speed lines or radiating focus lines behind, low or tilted camera angle. The joke is treating
+      an ordinary morning like a life-or-death fight.
+    clean: >-
+      CLEAN drawing mode (calm and competent): balanced standard anime proportions, neat crisp line
+      art, soft but clear shading, relaxed confident expression, steady eye-level framing, generous
+      empty space.
+    sheet: >-
+      Character model sheet for an animation team: clean line art, flat colours, the same
+      proportions in every view.
+  palettes:
+    ayoub: >-
+      Warm palette: amber, orange and muted red accents; harsh, slightly overexposed morning light;
+      a little messy, never chaotic.
+    aya: >-
+      Cool palette: soft blue, teal and clean white; gentle diffused morning light; tidy and calm.
+    full: >-
+      Neutral office palette: clean white and light grey; warm orange accent light on the young man,
+      cool blue accent light on the young woman.
+    sheet: >-
+      Even, neutral light on a plain light-grey background.
+  frames:
+    "1:1": >-
+      Square frame. Keep the subject centred and keep the outer left and right tenth of the frame
+      free of important details, because it will be cropped for a split screen.
+    "16:9": >-
+      Wide 16:9 cinematic frame.
+  avoid: >-
+    Avoid: any text, letters, numbers or logos (phone screens and clock displays stay blank), speech
+    bubbles, watermarks, superhero costumes, capes, 3D render look, photorealism, chibi proportions,
+    extra fingers, extra people unless described.
+  motion:
+    base: >-
+      Keep the exact art style, character design, outfit and colours of the start image. Hand-drawn
+      2D anime motion with snappy timing; no morphing, no 3D camera drift, no text appearing.
+    simple: Deadpan, minimal movement, a small comedic pause before the action.
+    serious: Explosive fast motion, speed lines, a sharp impact on the key moment.
+    clean: Slow, smooth, gentle motion; steady camera.
+
+characters:
+  ayoub:
+    label: AYOUB
+    look: >-
+      young man in his early 20s, slim, «TODO: hair style and colour», short dark beard, round
+      tortoiseshell glasses (always wearing them unless the shot says otherwise), «TODO: skin tone»
+    outfits:
+      pajamas: plain grey t-shirt and dark shorts
+      dressing: plain grey t-shirt, black trousers, one red sock and one blue sock
+      interview: >-
+        badly wrinkled white long-sleeve shirt, dark navy tie knotted crooked, black trousers,
+        one red sock and one blue sock, black backpack
+      interview_stained: >-
+        badly wrinkled white long-sleeve shirt with a brown coffee stain on the front, dark navy tie
+        knotted crooked, black trousers, one red sock and one blue sock, black backpack
+      riding: >-
+        badly wrinkled white long-sleeve shirt with a brown coffee stain on the front, dark navy tie
+        knotted crooked, black trousers, black backpack, {helmet} helmet
+      arriving: >-
+        badly wrinkled white long-sleeve shirt with a brown coffee stain on the front, dark navy tie
+        knotted crooked and flying, black trousers, black backpack, holding his {helmet} helmet in
+        one hand, out of breath
+      hand_only: only his hand and wrist are visible, no sleeve
+    confirm:
+      - "Hair and skin tone, or photos (front, 3/4, side, glasses on, daylight)"
+      - "Interview outfit = his real stage costume (shirt, tie and trousers colours)"
+  aya:
+    label: AYA
+    look: >-
+      young woman in her early 20s, «TODO: hair or headscarf, colour and style», «TODO: glasses or
+      not», «TODO: skin tone», calm upright posture
+    outfits:
+      home: "«TODO: what Aya agrees to be shown wearing at home, e.g. soft blue pyjamas»"
+      interview: >-
+        «TODO: her real stage outfit, e.g. navy blazer, white top, dark trousers», carrying a neat
+        folder
+    confirm:
+      - "Hair or headscarf, glasses, skin tone, or photos (front and 3/4)"
+      - "How she agrees to be shown at home in scenes 1 and 2 (her choice, not ours)"
+      - "Interview outfit = her real stage costume"
+
+props:
+  motorcycle: "«TODO: type and colour of Ayoub's motorcycle, e.g. black scooter»"
+  helmet: "«TODO: helmet colour, e.g. matte black»"
+  garage_door: "metal roll-up garage door"
+  hallway: >-
+    A long, bright ground-floor office hallway with glass walls, a row of waiting chairs along one
+    side and a closed wooden meeting-room door at the far end
+
+shots:
+
+  # ======================= PHASE 1: CHARACTER SHEETS =======================
+
+  - id: char-ayoub
+    phase: characters
+    scene: 0
+    title: Ayoub character sheet
+    side: sheet
+    mode: sheet
+    ratio: "16:9"
+    characters: {ayoub: interview}
+    image: >-
+      Character model sheet of AYOUB on one page: full-body front view and side view in his
+      interview outfit; one full-body front view in his home clothes ({ayoub.pajamas}); and two head
+      close-ups side by side: (1) his SIMPLE deadpan face, very plain with tiny dot-like eyes behind
+      the glasses, (2) his SERIOUS face, intense and highly detailed, sharp shadows, a sweat drop.
+    note: >-
+      Attach the real photos of Ayoub (with his OK). Once approved, this sheet is the reference
+      image for every Ayoub shot.
+
+  - id: char-aya
+    phase: characters
+    scene: 0
+    title: Aya character sheet
+    side: sheet
+    mode: sheet
+    ratio: "16:9"
+    characters: {aya: interview}
+    image: >-
+      Character model sheet of AYA on one page: full-body front view and side view in her interview
+      outfit; one full-body front view in her home clothes ({aya.home}); and two head close-ups side
+      by side: (1) her CLEAN face, calm and confident, (2) her SIMPLE deadpan "what?" face, very
+      plain with tiny dot-like eyes.
+    note: >-
+      Attach the real photos of Aya (with her OK). Once approved, this sheet is the reference image
+      for every Aya shot.
+
+  # ======================= PHASE 2: DEMO = SCENE 1 (WAKE UP) =======================
+
+  - id: ayoub-1a
+    phase: demo
+    scene: 1
+    title: Snooze x3
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: pajamas}
+    image: >-
+      Side view of a small, slightly messy bedroom just before sunrise, curtains closed with a thin
+      line of warm light. AYOUB sleeps on his stomach, mouth open, one arm hanging off the bed. His
+      glasses lie folded on the nightstand next to a smartphone whose screen glows, blank. Static
+      wide shot.
+    motion: >-
+      Static camera. The phone vibrates and lights up. His hand slowly lifts, slaps the phone flat
+      and flops back down. He keeps sleeping.
+    edit: Use this clip three times in a row (the three snoozes), hard cuts. No time shown yet.
+    sound: Phone buzz, slap, sleepy groan (x3).
+
+  - id: ayoub-1b
+    phase: demo
+    scene: 1
+    title: The eye
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: pajamas}
+    image: >-
+      Extreme close-up of AYOUB's face on the pillow, without his glasses, one eye half open. The
+      cold glow of the phone screen lights his face from below. Dramatic shadows, a sweat drop
+      forming.
+    motion: >-
+      Slow push-in on the eye. The eye blinks heavily, then snaps wide open in shock, the pupil
+      shrinks, radiating focus lines burst behind him.
+    overlay: "8:40, big, the moment the eye snaps open"
+    edit: Camera shake and a dramatic hit on the snap.
+    sound: Dramatic orchestral hit, sharp gasp.
+    fallback: Keep only the still and fake the move in the edit with a fast zoom, a shake and the hit sound.
+
+  - id: ayoub-1c
+    phase: demo
+    scene: 1
+    title: Dizzy fall
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: pajamas}
+    image: >-
+      The camera faces the bed head-on. AYOUB stands on the mattress, half asleep, glasses crooked,
+      phone in one hand, knees wobbly, blank deadpan face. Messy bedroom behind him.
+    motion: >-
+      Slight handheld shake. He sways dizzily left and right, then tips forward and falls off the
+      bed, out of the bottom of the frame.
+    sound: A wobbly "whoa", then a loud thud.
+    fallback: Use only the sway, cut on the tip-over, and sell the fall with the thud and a camera shake on the next shot.
+
+  - id: ayoub-1d
+    phase: demo
+    scene: 1
+    title: Up and run
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: pajamas}
+    image: >-
+      Low camera on the bedroom floor next to the bed. AYOUB lies face-down, glasses crooked, the
+      blanket tangled around one leg, eyes fierce and determined. Speed lines starting behind him.
+    motion: >-
+      He pushes himself up explosively and sprints straight toward the camera; strong speed lines;
+      the camera shakes as he rushes past.
+    edit: Whip pan out of this shot into scene 2.
+    sound: Scramble, fast footsteps.
+
+  - id: aya-1
+    phase: demo
+    scene: 1
+    title: Calm wake-up
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: home}
+    image: >-
+      A tidy, calm bedroom at dawn. AYA sits up in bed, relaxed, stretching. A small digital alarm
+      clock with a blank display stands on the nightstand. Curtains still closed. Wide, steady shot.
+    motion: >-
+      Steady camera, slow push-in. She calmly switches off the alarm, glances at the clock, stands up
+      and opens the curtains; soft light fills the room.
+    overlay: "6:30, small pop-up tag when she glances at the clock"
+    edit: One take for the whole scene. If it is shorter than Ayoub's side, slow it to 60-80% and hold the last frame.
+    sound: Birds, curtain swish.
+
+  # ======================= PHASE 3: PRODUCTION, SCENE 2 (BATHROOM) =======================
+
+  - id: ayoub-2a
+    phase: production
+    scene: 2
+    title: Brush, shave, sock
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: pajamas}
+    image: >-
+      A small bathroom with a mirror and a sink. AYOUB, glasses on, a toothbrush sticking out of his
+      mouth, an electric razor in one hand shaving his beard in messy strokes, balancing on one foot
+      while pulling a sock onto the other. Shaving foam on one ear.
+    motion: >-
+      Handheld shake. He hops on one foot, brushing and shaving at the same time, nearly falls and
+      catches himself on the sink.
+    sound: Razor buzz, brushing, hopping thumps, a muffled "mmh!".
+
+  - id: ayoub-2b
+    phase: production
+    scene: 2
+    title: The toothpaste drop
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: pajamas}
+    image: >-
+      Dramatic close-up: a big drop of toothpaste falls from AYOUB's mouth toward his grey t-shirt,
+      frozen in mid-air, his horrified, highly detailed face behind it, heavy shadows, focus lines.
+    motion: >-
+      Slow motion: the toothpaste drop falls and splats on his t-shirt; his eyes widen in horror;
+      then he looks down at his phone.
+    edit: Then the phone insert (ayoub-phone) with the time, then back to his face.
+    sound: Slow-motion whoosh, splat, groan.
+
+  - id: ayoub-phone
+    phase: production
+    scene: 2
+    title: Phone insert (reused for every clock check)
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: hand_only}
+    image: >-
+      Extreme close-up of a smartphone held in AYOUB's slightly shaking hand, the screen bright and
+      completely blank, dramatic lighting, a sweat drop on the thumb, radiating focus lines.
+    motion: >-
+      Fast push-in until the blank screen fills almost the whole frame; slight shake.
+    overlay: "The time on the blank screen: 8:46 (scene 2), 8:52 (3), 8:55 (4), 8:59 (5). Bigger every time."
+    edit: Generate once, reuse in scenes 2 to 5.
+    sound: Dramatic hit, shorter each time.
+
+  - id: aya-2
+    phase: production
+    scene: 2
+    title: Calm bathroom
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: home}
+    image: >-
+      A bright, tidy bathroom. AYA washes her face at the sink; a small digital clock with a blank
+      display sits on the shelf. Calm, wide shot.
+    motion: >-
+      Steady camera. She rinses her face, dries it with a towel, tidies her appearance in the
+      mirror, glances at the clock and smiles at her reflection.
+    overlay: "6:50, small pop-up tag"
+    sound: Running water, towel.
+
+  # ======================= SCENE 3 (OUTFIT) =======================
+
+  - id: ayoub-3a
+    phase: production
+    scene: 3
+    title: Shirt from the pile
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: dressing}
+    image: >-
+      Corner of the bedroom, a chair buried under a pile of clothes. AYOUB, glasses on, pulls a
+      badly wrinkled white shirt out of the pile with a blank deadpan face; other clothes slide off
+      the pile.
+    motion: >-
+      Handheld. He yanks the shirt out, clothes fly off the pile, he stares at the wrinkles for a
+      beat, shrugs and pulls the shirt on fast.
+    sound: Clothes rustling, hangers clattering, "no no no".
+
+  - id: ayoub-3b
+    phase: production
+    scene: 3
+    title: The tie fight
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview}
+    image: >-
+      Tight close-up of AYOUB tying his tie in front of a mirror, knot crooked, collar twisted,
+      intense stressed face, sweat drops, dramatic shadows.
+    motion: >-
+      His hands fight with the tie; he yanks the knot and pulls at it in frustration, then snaps his
+      eyes down to his phone.
+    edit: Then the phone insert with the time, then back to his more panicked face.
+    sound: Fabric zips, a frustrated grunt.
+
+  - id: aya-3
+    phase: production
+    scene: 3
+    title: Blazer in one move
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: interview}
+    image: >-
+      A tidy bedroom. Her ironed blazer hangs neatly on the wardrobe door. AYA, in the rest of her
+      interview outfit, stands in front of a full-length mirror; a small digital clock with a blank
+      display on the dresser.
+    motion: >-
+      Steady camera, slow move. She takes the blazer and slides it on in one smooth move, adjusts the
+      collar, glances at the clock, satisfied.
+    overlay: "7:10, small pop-up tag"
+    sound: Soft fabric, a calm breath.
+
+  # ======================= SCENE 4 (BREAKFAST) =======================
+
+  - id: ayoub-4a
+    phase: production
+    scene: 4
+    title: Strong coffee
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview}
+    image: >-
+      A small kitchen. AYOUB stands at the counter, a piece of bread in his mouth, holding a mug of
+      very strong black coffee, crooked tie, wrinkled white shirt.
+    motion: >-
+      He gulps the coffee, his face twists at the bitterness, steam puffs out of his mouth because it
+      is too hot, and a splash of coffee spills onto his white shirt, leaving a brown stain. He
+      glances at his phone.
+    edit: >-
+      Then the phone insert with the time. From here on the coffee stain stays on his shirt, in the
+      video and on stage.
+    sound: Gulp, "ah, hot!", splash, groan.
+
+  - id: aya-4
+    phase: production
+    scene: 4
+    title: Tea and notes
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: interview}
+    image: >-
+      A calm kitchen table by a window. AYA sits with a cup of tea and a small breakfast, reading
+      notes on paper drawn as simple grey lines, nothing readable; a digital clock with a blank
+      display on the wall.
+    motion: >-
+      Steady camera. She sips her tea, turns a page of her notes, glances at the clock, relaxed.
+    overlay: "7:30, small pop-up tag"
+    sound: Kettle, cup on saucer, page turn.
+
+  # ======================= SCENE 5 (DOCUMENTS) =======================
+
+  - id: ayoub-5a
+    phase: production
+    scene: 5
+    title: Paper avalanche
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview_stained}
+    image: >-
+      A desk buried under a mountain of papers. AYOUB, coffee stain on his shirt, digs into the pile
+      with both hands, deadpan face.
+    motion: >-
+      Handheld. The pile slides off the desk onto the floor; he dives in, throwing pages over his
+      shoulder; pages stick to his hands.
+    sound: Paper avalanche, "where is it... where is it...".
+
+  - id: ayoub-5b
+    phase: production
+    scene: 5
+    title: The legendary CV
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview_stained}
+    image: >-
+      AYOUB on his knees among scattered papers, holding up a single sheet (his CV, drawn with simple
+      grey lines, nothing readable) with both hands toward the light like a legendary treasure: god
+      rays, sparkles, epic low angle, tears of relief in his eyes.
+    motion: >-
+      He raises the page in triumph as light beams shine; one beat of relief; then he snaps back to
+      panic, stuffs it with a crumpled report into his backpack and checks his phone.
+    edit: Then the phone insert with the time.
+    sound: One second of heavenly choir, then panic breathing.
+
+  - id: aya-5
+    phase: production
+    scene: 5
+    title: Neat folder, company research
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: interview}
+    image: >-
+      A neat desk. AYA places copies of her CV (simple grey lines, nothing readable) into a clean
+      folder; an open laptop shows a company web page and small profile pictures (nothing readable);
+      a digital clock with a blank display on the desk.
+    motion: >-
+      Steady camera. She closes the folder neatly, scrolls the laptop calmly, glances at the clock and
+      nods to herself.
+    overlay: "7:50, small pop-up tag"
+    sound: Folder snap, soft keyboard.
+
+  # ======================= SCENE 6 (LEAVING) =======================
+
+  - id: ayoub-6a
+    phase: production
+    scene: 6
+    title: No keys
+    side: ayoub
+    mode: simple
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview_stained}
+    image: >-
+      Ground floor, in front of a closed {garage_door}. AYOUB, backpack on, crooked tie, coffee stain,
+      reaches for the door with a blank deadpan face.
+    motion: >-
+      He grabs the door handle, stops, pats his trouser pockets: no keys. He freezes; his face slowly
+      drops into deadpan horror.
+    sound: Pocket pats, silence, one sad note.
+
+  - id: ayoub-6b
+    phase: production
+    scene: 6
+    title: Up the stairs
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview_stained}
+    image: >-
+      A narrow home staircase seen from below at a dramatic angle. AYOUB sprints up the stairs two
+      steps at a time, intense determined face, speed lines.
+    motion: >-
+      Fast sprint up the stairs and out of frame; strong speed lines; camera shake.
+    edit: Keep it under one second.
+    sound: Fast footsteps going up.
+
+  - id: ayoub-6c
+    phase: production
+    scene: 6
+    title: Down with the keys
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: interview_stained}
+    image: >-
+      The same staircase seen from above. AYOUB sprints down holding a set of keys high like a
+      trophy, speed lines.
+    motion: >-
+      Fast sprint down the stairs toward the camera, keys jangling, camera shake.
+    edit: Keep it under one second.
+    sound: Keys jangle, fast footsteps going down.
+
+  - id: ayoub-6d
+    phase: production
+    scene: 6
+    title: Motorcycle launch
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: riding}
+    image: >-
+      Inside the garage, the {garage_door} half open, morning light flooding in. AYOUB sits on his
+      motorcycle ({motorcycle}), putting on his helmet; a smartphone mounted on the handlebar shows a
+      bright blank screen. Epic hero-launch framing: low angle, strong backlight.
+    motion: >-
+      He snaps the helmet visor down, the engine starts with a puff of exhaust, he revs and launches
+      out of the garage toward the camera.
+    overlay: "9:08 on the handlebar phone"
+    sound: Engine start, a big rev, an epic guitar hit.
+
+  - id: ayoub-6e
+    phase: production
+    scene: 6
+    title: Through traffic
+    side: ayoub
+    mode: serious
+    ratio: "1:1"
+    clip_s: 5
+    characters: {ayoub: riding}
+    image: >-
+      A city street in the morning, low angle near the road. AYOUB rides his motorcycle
+      ({motorcycle}) fast, leaning forward, helmet on, backpack on, cars around him with no readable
+      signs or plates, strong speed lines.
+    motion: >-
+      Fast tracking shot beside him as he weaves between cars; speed lines; wind; camera shake.
+    sound: Engine roar, passing cars, wind.
+
+  - id: aya-6a
+    phase: production
+    scene: 6
+    title: Calm walk
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: interview}
+    image: >-
+      A quiet, sunny street in the morning. AYA walks calmly along the sidewalk, earphones in, folder
+      under her arm, toward a modern glass office building with no signs and no text.
+    motion: >-
+      Slow, steady tracking shot beside her as she walks calmly and glances at her wristwatch.
+    overlay: "8:30, small pop-up tag at the watch glance"
+    sound: Soft street ambience, her lo-fi music leaking from the earphones.
+
+  - id: aya-6b
+    phase: production
+    scene: 6
+    title: Early in the waiting area
+    side: aya
+    mode: clean
+    ratio: "1:1"
+    clip_s: 5
+    characters: {aya: interview}
+    image: >-
+      {hallway}. AYA sits down on one of the waiting chairs, places her folder on her lap and
+      straightens her back, calm and ready.
+    motion: >-
+      Steady camera. She sits down calmly, settles the folder on her lap and glances at her watch.
+    overlay: "8:45, small pop-up tag"
+    sound: Quiet office hum, a distant clock tick.
+
+  # ======================= SCENE 7 (THEY MEET, FULL SCREEN 16:9) =======================
+
+  - id: final-7a
+    phase: production
+    scene: 7
+    title: He bursts in
+    side: full
+    mode: serious
+    ratio: "16:9"
+    clip_s: 5
+    characters: {ayoub: arriving}
+    image: >-
+      The glass entrance of a modern office building, seen from inside. AYOUB bursts through the
+      doors and sprints toward the camera into a bright hallway, fierce face, tie flying, speed lines.
+    motion: >-
+      He bursts in and sprints toward the camera; the camera tracks backward; speed lines; shake.
+    edit: The split-screen divider slides away just before this shot. From here on, full screen.
+    sound: Doors bang, sprinting footsteps, heavy breathing; the music drops to a heartbeat.
+
+  - id: final-7b
+    phase: production
+    scene: 7
+    title: Aya checks her watch
+    side: full
+    mode: clean
+    ratio: "16:9"
+    clip_s: 5
+    characters: {aya: interview}
+    image: >-
+      {hallway}. AYA sits calmly on one of the waiting chairs, folder on her lap, looking at her
+      wristwatch.
+    motion: >-
+      Static camera. She glances at her watch, then hears footsteps and slowly looks up toward the
+      entrance.
+    overlay: "9:15, small pop-up tag at the watch glance (both timelines meet here)"
+    sound: Clock tick, approaching footsteps.
+
+  - id: final-7c
+    phase: production
+    scene: 7
+    title: The deadpan pass
+    side: full
+    mode: simple
+    ratio: "16:9"
+    clip_s: 5
+    characters: {aya: interview, ayoub: arriving}
+    image: >-
+      {hallway}. Medium shot of AYA on her waiting chair, her face in SIMPLE mode: tiny dot eyes, a
+      flat deadpan "what?" expression, while AYOUB rushes past in the foreground as a motion-blurred
+      streak.
+    motion: >-
+      Slow motion: the blurred runner passes in front of her; her head turns slowly to follow him,
+      deadpan; a gust of wind moves her clothes.
+    edit: Play at 50% speed. Her deadpan face is the punchline; hold it half a second.
+    sound: Everything muffled, heartbeat, one long whoosh.
+    fallback: Generate her head-turn alone (no runner) and add a motion-blur streak in the edit.
+
+  - id: final-7d
+    phase: production
+    scene: 7
+    title: The handle
+    side: full
+    mode: serious
+    ratio: "16:9"
+    clip_s: 5
+    characters: {ayoub: arriving}
+    image: >-
+      Extreme close-up of AYOUB's hand grabbing the handle of a closed wooden meeting-room door,
+      wrinkled shirt cuff, dramatic side light, focus lines.
+    motion: >-
+      The hand grabs the handle and starts to press it down. Stop there.
+    edit: HARD CUT TO BLACK on the click. Then the jury starts live on stage.
+    sound: Footsteps stop, one breath, the click, silence.

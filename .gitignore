@@ -1,0 +1,19 @@
+# Photos and generated media never go to GitHub (privacy + size)
+references/*
+!references/README.md
+output/*
+!output/README.md
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
