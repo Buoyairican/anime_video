@@ -32,6 +32,25 @@ These rules apply whenever the operator asks to start, continue, or fix anything
 9. **Same models all the way.** After the demo GO, keep the same image model and video model for every shot unless the director approves a change.
 10. **Keep the progress table up to date** (format at the bottom).
 
+## Trial mode: Higgsfield's 72-hour unlimited trial
+
+Use this mode when the operator says they are on Higgsfield's 72-hour unlimited trial. It replaces the credit rules; everything else stays.
+
+- **Where:** claude.ai in a browser, with the Higgsfield connector on. Testers report that the unlimited mode doesn't work on higgsfield.ai, in Claude Desktop or in Claude Code. If a generation shows a credit cost or a "requires plan" error, stop and tell the operator.
+- **Phase 0, step 1:** confirm that the connector works and that generations are unlimited (no credit cost).
+- **Renewal:** right after activation, help the operator cancel the auto-renewal (ask "cancel auto-renewal" through the connector, or use Higgsfield's payment settings) and ask them to keep a screenshot. It must be done at least 24 hours before the trial ends, or the trial turns into a paid Ultra plan. If it isn't done by hour 24, remind them.
+- **No credit gate.** Hard rule 1 doesn't apply. Run stills in batches, 2–3 versions of each, and let the operator pick. Still ask before animating a still (rule 2) and before each new phase, and wait for the director's GO after the demo.
+- **Models:** Seedance 2.5 is in the trial (reported capped at 720p, which is fine here). In the demo, also animate `ayoub-1a` on one other video model and let the operator pick. Then lock the choice.
+- **Queue:** generations can wait in a queue. While a clip renders, prepare and show the next stills.
+- **Downloads:** download every approved file right away, named `<shot-id>.png` or `<shot-id>.mp4`. Don't count on access after the trial.
+- **Watermark:** check the first still. If it has a watermark, tell the operator before going on.
+- **Clock:** ask when the trial was activated, and show the hours left in every progress update.
+  - Hours 0–24: Phase 0, character sheets, demo, director's GO.
+  - Hours 24–48: Phase 3, scenes 2–7.
+  - Hours 48–72: redos, fallbacks, final downloads.
+  - If production is behind at hour 48, do scene 7 next (the ending matters more than any middle shot), then the rest, and tell the operator which middle shots to simplify.
+- **Not activated yet?** Have the photos and every «TODO» answer ready first, and make sure Ayoub is reachable for the GO on the first day. Every hour spent waiting is lost.
+
 ## Phase 0: check and questions
 
 Do this first, in one message.

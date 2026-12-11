@@ -8,9 +8,10 @@ The style is a Japanese action-comedy anime that draws an ordinary morning like 
 
 ## For Ayoub's friend (the operator)
 
-### 1. Connect Claude to Higgsfield (needs a paid Higgsfield plan)
+### 1. Connect Claude to Higgsfield (needs a paid Higgsfield plan or the 72-hour trial)
 
 - **Claude app (web or desktop):** go to *Settings → Connectors → Add custom connector*. Name it `Higgsfield`, use the URL `https://mcp.higgsfield.ai/mcp`, click *Connect* and sign in to Higgsfield. In each chat, check that the Higgsfield connector is turned on.
+- **On the 72-hour unlimited trial, use claude.ai in a browser.** The unlimited mode is reported not to work in the desktop app, in Claude Code or on higgsfield.ai.
 - **Claude Code:** run these three commands:
   ```bash
   npm i -g @higgsfield/cli
@@ -43,7 +44,9 @@ Say: **"Start the opening video pipeline."** Claude will then:
 4. After a GO, make the rest of the video scene by scene, always the image first, then your OK, then the video.
 5. Give you the clips and the editing guide ([edit.md](edit.md)).
 
-Claude tells you the credit cost and waits for your OK before every generation. When something would make the result better (a clearer photo, a real reference), Claude will say so. Answer it, because it makes a real difference.
+On the trial, say **"Start the opening video pipeline in trial mode."** instead: Claude then follows the 72-hour plan in [CLAUDE.md](CLAUDE.md).
+
+On a paid plan, Claude tells you the credit cost and waits for your OK before every generation. When something would make the result better (a clearer photo, a real reference), Claude will say so. Answer it, because it makes a real difference.
 
 ## Have these ready
 
@@ -54,18 +57,10 @@ Claude tells you the credit cost and waits for your OK before every generation. 
 - **The venue screen shape:** 16:9 or 4:3.
 - **A credit budget.**
 
-## Cost (rough)
+## Cost
 
-Higgsfield's own example (Dec 2026): Seedance 2.5, 10 s, 720p costs 70 credits (≈ $3.44); 1080p costs 160 credits.
-
-This plan has 30 stills and 28 short clips (5 s each). Assuming the price scales with clip length:
-
-| What | Credits at 720p |
-|---|---|
-| Demo (5 clips) | about 175 |
-| Whole video | about 1,000 before retries; plan for about 1,500 |
-
-Do the demo at 720p, and decide the resolution after watching it on a big screen. Ask Claude for the real price of the models you pick, since other models cost more or less.
+- **On Higgsfield's 72-hour unlimited trial,** generations are free. Follow "Trial mode" in [CLAUDE.md](CLAUDE.md), and **cancel the auto-renewal right after activating**: it must be done at least 24 hours before the end, or the trial becomes a paid Ultra plan.
+- **On a paid plan,** the price depends mostly on the video model. A November 2026 check listed about 7.5 credits per generation for Kling 3.0, 35 for Seedance 2.5 and 40 for Veo 3.1. Images cost a fraction of a credit. With 28 clips plus retries, that's roughly 300 credits on Kling, or 1,000–1,500 on Seedance. Ask Claude for the real price before choosing.
 
 ## Privacy
 
